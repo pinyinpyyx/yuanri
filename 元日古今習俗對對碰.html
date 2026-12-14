@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《元日》古今習俗對對碰 — 小學二年級互動課堂遊戲</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", "PingFang HK", "Heiti TC", sans-serif;
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+    color: #4a2511;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    background: linear-gradient(90deg, #b81d13 0%, #d9381e 50%, #b81d13 100%);
+    color: #fff8e7;
+    text-align: center;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(184, 29, 19, 0.3);
+    border-bottom: 4px solid #f4c430;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 1.1rem;
+    color: #ffe8a3;
+  }
+  .poem-banner {
+    background: #fffdf9;
+    border: 2px solid #e6b800;
+    border-radius: 12px;
+    padding: 10px 24px;
+    margin: 16px auto 8px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    max-width: 820px;
+    width: 92%;
+  }
+  .poem-banner .poem-title {
+    font-weight: bold;
+    color: #b81d13;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .poem-banner .poem-lines {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    color: #333;
+    line-height: 1.5;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 960px;
+    width: 92%;
+    margin: 8px auto;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+  .btn-reset {
+    background: #d9381e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.1s, background 0.2s;
+  }
+  .btn-reset:hover {
+    background: #b81d13;
+  }
+  .btn-reset:active {
+    transform: scale(0.96);
+  }
+  .game-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 960px;
+    width: 92%;
+    margin: 10px auto 30px;
+  }
+  .column {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    padding: 16px;
+    border: 2px dashed #d99b66;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .column-title {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 10px;
+    margin: 0;
+  }
+  .col-ancient .column-title {
+    background: #8c5319;
+    color: #fff8e7;
+  }
+  .col-modern .column-title {
+    background: #c92a2a;
+    color: #fff8e7;
+  }
+  .card {
+    background: #ffffff;
+    border: 3px solid #e0c097;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+  }
+  .card.selected {
+    border-color: #f59f00;
+    background: #fff9db;
+    box-shadow: 0 0 0 4px rgba(245, 159, 0, 0.35);
+    transform: scale(1.02);
+  }
+  .card.matched {
+    border-color: #2b8a3e;
+    background: #ebfbee;
+    opacity: 0.85;
+    cursor: default;
+    transform: none;
+  }
+  .card.matched::after {
+    content: "✓ 已配對";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: #2b8a3e;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .card.shake {
+    animation: shake 0.45s ease-in-out;
+    border-color: #e03131;
+    background: #fff5f5;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .card-img {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #fdf8f2;
+    border: 1px solid #eed9c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .card-info {
+    flex: 1;
+  }
+  .card-label {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #3b1d0e;
+    margin: 0 0 6px;
+  }
+  .card-hint {
+    font-size: 0.98rem;
+    color: #7a5230;
+    margin: 0;
+  }
+  .sound-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff0f6;
+    color: #c2255c;
+    border: 1px solid #faa2c1;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+  .modal-box {
+    background: #fffdf9;
+    border: 4px solid #d9381e;
+    border-radius: 20px;
+    max-width: 680px;
+    width: 100%;
+    padding: 26px 30px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .modal-badge {
+    display: inline-block;
+    background: #2b8a3e;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .modal-poem {
+    background: #fff3bf;
+    border-left: 6px solid #f59f00;
+    padding: 12px 18px;
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #b81d13;
+    border-radius: 8px;
+    margin: 10px 0 16px;
+    letter-spacing: 2px;
+  }
+  .modal-pair-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #5c3317;
+    margin-bottom: 12px;
+  }
+  .modal-desc {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    color: #2b2b2b;
+    background: #f8f9fa;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 20px;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-sound-replay {
+    background: #f59f00;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-sound-replay:hover {
+    background: #e67700;
+  }
+  .btn-close-modal {
+    background: #2b8a3e;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  .btn-close-modal:hover {
+    background: #237032;
+  }
+
+  /* Victory Banner */
+  .victory-banner {
+    display: none;
+    background: linear-gradient(135deg, #fff3bf 0%, #ffe066 100%);
+    border: 3px solid #f08c00;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    max-width: 820px;
+    width: 92%;
+    margin: 10px auto 24px;
+    box-shadow: 0 6px 18px rgba(240, 140, 0, 0.25);
+  }
+  .victory-banner.active {
+    display: block;
+    animation: popIn 0.4s ease;
+  }
+  .victory-banner h2 {
+    margin: 0 0 8px;
+    color: #b81d13;
+    font-size: 1.7rem;
+  }
+  .victory-banner p {
+    margin: 0 0 14px;
+    font-size: 1.15rem;
+    color: #4a2511;
+  }
+
+  @media (max-width: 720px) {
+    .game-board {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏮 《元日》古今習俗對對碰 🏮</h1>
+  <p>小學二年級中國語文互動課堂遊戲 — 點選左邊「古代習俗」與右邊「現代習俗」進行配對</p>
+</header>
+
+<div class="poem-banner">
+  <div class="poem-title">《元日》〔宋〕王安石</div>
+  <div class="poem-lines">爆竹聲中一歲除，春風送暖入屠蘇。千門萬戶曈曈日，總把新桃換舊符。</div>
+</div>
+
+<div class="status-bar">
+  <div id="progressText">配對進度：0 / 3 組</div>
+  <div id="tipText" style="color:#b81d13;">💡 提示：點擊圖卡可聆聽聲音或選取配對！</div>
+  <button class="btn-reset" onclick="initGame()">🔄 重新開始</button>
+</div>
+
+<div class="victory-banner" id="victoryBanner">
+  <h2>🎉 太棒了！全部配對成功！ 🎉</h2>
+  <p>無論古代還是現代，大家過新年都一樣希望<strong>平平安安、快快樂樂</strong>！現在一起大聲朗讀《元日》吧！</p>
+  <button class="btn-reset" onclick="initGame()">再玩一次</button>
+</div>
+
+<div class="game-board">
+  <div class="column col-ancient">
+    <h2 class="column-title">📜 古代新年習俗（宋朝）</h2>
+    <div id="ancientList"></div>
+  </div>
+  <div class="column col-modern">
+    <h2 class="column-title">🏙️ 現代新年習俗（香港生活）</h2>
+    <div id="modernList"></div>
+  </div>
+</div>
+
+<!-- 講解彈窗 -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <div class="modal-badge">✨ 配對成功！</div>
+    <div class="modal-pair-title" id="modalPairTitle"></div>
+    <div class="modal-poem" id="modalPoem"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-actions">
+      <button class="btn-sound-replay" id="modalSoundBtn" style="display:none;">🔊 再聽一次音效</button>
+      <button class="btn-close-modal" onclick="closeModal()">我知道了！繼續遊戲</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// SVG 圖案庫
+const SVGS = {
+  // 紅色爆竹
+  firecracker: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#fff4e6"/>
+      <!-- 引線與火花 -->
+      <path d="M60 12 Q60 24 60 32" stroke="#5c3c10" stroke-width="3" fill="none"/>
+      <circle cx="60" cy="11" r="5" fill="#ff922b"/>
+      <path d="M60 3 L60 19 M52 11 L68 11 M54 5 L66 17 M66 5 L54 17" stroke="#fcc419" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- 中間主繩 -->
+      <line x1="60" y1="28" x2="60" y2="105" stroke="#d9480f" stroke-width="4"/>
+      <!-- 左排紅色爆竹 -->
+      <g transform="translate(24, 32) rotate(-25)">
+        <rect x="0" y="0" width="28" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="21" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <g transform="translate(22, 54) rotate(-25)">
+        <rect x="0" y="0" width="30" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="23" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <g transform="translate(24, 76) rotate(-25)">
+        <rect x="0" y="0" width="28" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="21" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <!-- 右排紅色爆竹 -->
+      <g transform="translate(70, 22) rotate(25)">
+        <rect x="0" y="0" width="28" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="21" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <g transform="translate(72, 44) rotate(25)">
+        <rect x="0" y="0" width="30" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="23" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <g transform="translate(70, 66) rotate(25)">
+        <rect x="0" y="0" width="28" height="12" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="1.5"/>
+        <rect x="3" y="0" width="4" height="12" fill="#fcc419"/>
+        <rect x="21" y="0" width="4" height="12" fill="#fcc419"/>
+      </g>
+      <!-- 底部爆炸火花 -->
+      <polygon points="60,92 64,101 74,101 66,107 69,116 60,111 51,116 54,107 46,101 56,101" fill="#fcc419" stroke="#f08c00" stroke-width="1.5"/>
+    </svg>
+  `,
+  // 維港煙花
+  fireworks: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#182238"/>
+      <!-- 煙花1 (金色) -->
+      <g stroke="#ffd43b" stroke-width="2.5" stroke-linecap="round">
+        <line x1="40" y1="36" x2="40" y2="14"/>
+        <line x1="40" y1="36" x2="40" y2="58"/>
+        <line x1="40" y1="36" x2="18" y2="36"/>
+        <line x1="40" y1="36" x2="62" y2="36"/>
+        <line x1="40" y1="36" x2="25" y2="21"/>
+        <line x1="40" y1="36" x2="55" y2="51"/>
+        <line x1="40" y1="36" x2="55" y2="21"/>
+        <line x1="40" y1="36" x2="25" y2="51"/>
+      </g>
+      <circle cx="40" cy="36" r="4" fill="#fff"/>
+      <!-- 煙花2 (粉紅/青色) -->
+      <g stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round">
+        <line x1="85" y1="28" x2="85" y2="12"/>
+        <line x1="85" y1="28" x2="85" y2="44"/>
+        <line x1="85" y1="28" x2="69" y2="28"/>
+        <line x1="85" y1="28" x2="101" y2="28"/>
+        <line x1="85" y1="28" x2="74" y2="17"/>
+        <line x1="85" y1="28" x2="96" y2="39"/>
+        <line x1="85" y1="28" x2="96" y2="17"/>
+        <line x1="85" y1="28" x2="74" y2="39"/>
+      </g>
+      <circle cx="85" cy="28" r="3.5" fill="#ffe066"/>
+      <!-- 維港海面與大廈剪影 -->
+      <rect x="0" y="92" width="120" height="28" fill="#1c3d6e"/>
+      <rect x="10" y="68" width="16" height="24" fill="#2b3a55"/>
+      <rect x="30" y="58" width="18" height="34" fill="#36486b"/>
+      <rect x="54" y="64" width="15" height="28" fill="#2b3a55"/>
+      <rect x="74" y="54" width="20" height="38" fill="#36486b"/>
+      <rect x="98" y="70" width="14" height="22" fill="#2b3a55"/>
+      <!-- 海面反光 -->
+      <line x1="25" y1="100" x2="55" y2="100" stroke="#ffd43b" stroke-width="2" stroke-linecap="round"/>
+      <line x1="70" y1="106" x2="98" y2="106" stroke="#ff8787" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `,
+  // 喝屠蘇酒
+  tusu: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#f8f0e3"/>
+      <!-- 古代酒壺 -->
+      <path d="M44 36 C32 46, 30 78, 42 92 L66 92 C78 78, 76 46, 64 36 Z" fill="#8c5319" stroke="#5c3317" stroke-width="2.5"/>
+      <!-- 壺頸與蓋子 -->
+      <rect x="47" y="24" width="14" height="13" fill="#a66829" stroke="#5c3317" stroke-width="2"/>
+      <ellipse cx="54" cy="23" rx="10" ry="4" fill="#d99b66" stroke="#5c3317" stroke-width="2"/>
+      <circle cx="54" cy="18" r="3.5" fill="#5c3317"/>
+      <!-- 壺嘴 -->
+      <path d="M68 58 Q84 48 86 34" stroke="#8c5319" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- 壺把 -->
+      <path d="M38 46 Q20 52 24 72 Q26 80 38 82" stroke="#5c3317" stroke-width="4.5" fill="none"/>
+      <!-- 壺身花紋 -->
+      <circle cx="54" cy="64" r="10" fill="none" stroke="#f4c430" stroke-width="2"/>
+      <!-- 古代小酒杯 -->
+      <path d="M82 76 L104 76 L100 92 L86 92 Z" fill="#d9381e" stroke="#5c3317" stroke-width="2"/>
+      <line x1="83" y1="81" x2="103" y2="81" stroke="#fcc419" stroke-width="2"/>
+      <!-- 熱氣 -->
+      <path d="M90 68 Q87 62 91 56" stroke="#adb5bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M97 68 Q94 62 98 56" stroke="#adb5bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  `,
+  // 賀年全盒與茶杯 (傳統紅色多格圓形全盒)
+  candybox: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#fff5f5"/>
+      <!-- 圓形紅色全盒底座 -->
+      <ellipse cx="52" cy="68" rx="44" ry="36" fill="#b81d13" stroke="#7a120b" stroke-width="2.5"/>
+      <ellipse cx="52" cy="62" rx="44" ry="35" fill="#e03131" stroke="#fcc419" stroke-width="3"/>
+      <!-- 內格底色 -->
+      <ellipse cx="52" cy="62" rx="38" ry="29" fill="#fff3bf"/>
+      <!-- 分隔線 -->
+      <line x1="52" y1="33" x2="52" y2="91" stroke="#e03131" stroke-width="3"/>
+      <line x1="14" y1="62" x2="90" y2="62" stroke="#e03131" stroke-width="3"/>
+      <line x1="25" y1="41" x2="79" y2="83" stroke="#e03131" stroke-width="3"/>
+      <line x1="79" y1="41" x2="25" y2="83" stroke="#e03131" stroke-width="3"/>
+      <!-- 糖果與瓜子點綴 -->
+      <!-- 上格：紅瓜子 -->
+      <ellipse cx="47" cy="43" rx="3" ry="5" fill="#c92a2a" transform="rotate(-20 47 43)"/>
+      <ellipse cx="57" cy="44" rx="3" ry="5" fill="#c92a2a" transform="rotate(25 57 44)"/>
+      <!-- 右格：金幣朱古力 -->
+      <circle cx="72" cy="54" r="5.5" fill="#fcc419" stroke="#e67700" stroke-width="1.2"/>
+      <circle cx="75" cy="68" r="5.5" fill="#fcc419" stroke="#e67700" stroke-width="1.2"/>
+      <!-- 下格：糖蓮子/糖冬瓜 -->
+      <rect x="44" y="75" width="8" height="10" rx="2" fill="#fff" stroke="#dee2e6" stroke-width="1.2"/>
+      <rect x="54" y="74" width="8" height="10" rx="2" fill="#fff" stroke="#dee2e6" stroke-width="1.2"/>
+      <!-- 左格：彩色糖果 -->
+      <circle cx="30" cy="54" r="5" fill="#ff6b6b"/>
+      <circle cx="28" cy="68" r="5" fill="#51cf66"/>
+      <!-- 中央圓格（福字） -->
+      <circle cx="52" cy="62" r="13" fill="#d9381e" stroke="#fcc419" stroke-width="2.5"/>
+      <text x="52" y="67" font-size="14" font-weight="bold" fill="#fcc419" text-anchor="middle">福</text>
+      <!-- 右下角熱茶杯 -->
+      <path d="M92 84 L114 84 L110 104 L96 104 Z" fill="#fff" stroke="#d9381e" stroke-width="2.5"/>
+      <ellipse cx="103" cy="84" rx="11" ry="3" fill="#d99b66"/>
+      <path d="M100 76 Q98 70 102 65" stroke="#adb5bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  `,
+  // 古代桃符 (畫有威武門神像的桃木板)
+  taofu: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#f4ece1"/>
+      <!-- 掛繩 -->
+      <path d="M46 22 L60 10 L74 22" stroke="#8c5319" stroke-width="2.5" fill="none"/>
+      <circle cx="60" cy="10" r="2.5" fill="#5c3317"/>
+      <!-- 桃木板主體 -->
+      <rect x="34" y="20" width="52" height="88" rx="6" fill="#d49a6a" stroke="#6e3b16" stroke-width="3"/>
+      <!-- 木紋線條 -->
+      <line x1="40" y1="24" x2="40" y2="104" stroke="#b87d4b" stroke-width="1.2"/>
+      <line x1="80" y1="24" x2="80" y2="104" stroke="#b87d4b" stroke-width="1.2"/>
+      <!-- 門神將軍像 -->
+      <!-- 頭盔 -->
+      <path d="M48 42 Q60 28 72 42 Z" fill="#c92a2a" stroke="#4a2511" stroke-width="1.5"/>
+      <circle cx="60" cy="31" r="3" fill="#fcc419"/>
+      <!-- 臉部與濃眉大眼 -->
+      <rect x="50" y="42" width="20" height="16" rx="5" fill="#ffe3e3" stroke="#4a2511" stroke-width="1.5"/>
+      <path d="M52 46 L58 48 M68 46 L62 48" stroke="#212529" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="55" cy="50" r="1.5" fill="#212529"/>
+      <circle cx="65" cy="50" r="1.5" fill="#212529"/>
+      <!-- 威武長鬍鬚 -->
+      <path d="M50 55 Q46 66 52 72 M70 55 Q74 66 68 72 M56 57 L56 73 M64 57 L64 73" stroke="#212529" stroke-width="1.8" fill="none"/>
+      <!-- 鎧甲與戰袍 -->
+      <path d="M42 64 L78 64 L82 98 L38 98 Z" fill="#2b8a3e" stroke="#4a2511" stroke-width="1.8"/>
+      <rect x="50" y="68" width="20" height="22" fill="#fcc419" stroke="#4a2511" stroke-width="1.5"/>
+      <!-- 手持兵器 (長戟) -->
+      <line x1="76" y1="28" x2="76" y2="102" stroke="#4a2511" stroke-width="2.5"/>
+      <path d="M76 32 L82 38 L76 44" fill="#adb5bd" stroke="#4a2511" stroke-width="1.2"/>
+    </svg>
+  `,
+  // 現代紅色揮春
+  huichun: `
+    <svg viewBox="0 0 120 120" width="102" height="102">
+      <rect width="120" height="120" rx="12" fill="#fff5f5"/>
+      <!-- 紅色長揮春 -->
+      <rect x="38" y="10" width="44" height="100" rx="3" fill="#e03131" stroke="#a61e1e" stroke-width="2"/>
+      <!-- 金色花邊 -->
+      <rect x="42" y="14" width="36" height="92" fill="none" stroke="#fcc419" stroke-width="1.8" stroke-dasharray="4 2"/>
+      <!-- 四字祝福語：出入平安 -->
+      <text x="60" y="34" font-size="18" font-weight="bold" fill="#1a1a1a" text-anchor="middle">出</text>
+      <text x="60" y="56" font-size="18" font-weight="bold" fill="#1a1a1a" text-anchor="middle">入</text>
+      <text x="60" y="78" font-size="18" font-weight="bold" fill="#1a1a1a" text-anchor="middle">平</text>
+      <text x="60" y="100" font-size="18" font-weight="bold" fill="#1a1a1a" text-anchor="middle">安</text>
+    </svg>
+  `
+};
+
+// 遊戲資料設定
+const PAIRS_DATA = [
+  {
+    id: "firecracker",
+    poem: "「爆竹聲中一歲除」",
+    pairTitle: "點燃爆竹 ↔ 維港煙花匯演",
+    desc: "古代沒有火藥煙花，人們點燃竹子（爆竹）發出「噼啪」巨響來嚇跑年獸、趕走壞運氣。現在香港市區不能放炮仗，我們改看美麗的<strong>維港煙花匯演</strong>，雖然樣子變了，但熱鬧開心的心情是一樣的！",
+    soundType: "firecracker",
+    ancient: {
+      label: "點燃爆竹",
+      hint: "古代燒竹子發出巨響",
+      svg: SVGS.firecracker,
+      hasSound: true,
+      soundLabel: "🔊 點擊聽爆竹聲"
+    },
+    modern: {
+      label: "維港煙花匯演",
+      hint: "新年夜空璀璨煙花",
+      svg: SVGS.fireworks,
+      hasSound: true,
+      soundLabel: "🔊 點擊聽煙花聲"
+    }
+  },
+  {
+    id: "tusu",
+    poem: "「春風送暖入屠蘇」",
+    pairTitle: "喝屠蘇酒 ↔ 賀年全盒與熱茶",
+    desc: "古代過年全家人會喝加入草藥的「屠蘇酒」祈求健康，而且規矩是<strong>「先少後老」</strong>（小朋友先喝，長輩後喝），祝賀小朋友又長大一歲！現在小朋友不喝酒，我們會吃<strong>全盒</strong>糖果，並「以茶代酒」向長輩拜年！",
+    soundType: null,
+    ancient: {
+      label: "喝屠蘇酒",
+      hint: "全家祈求健康長壽",
+      svg: SVGS.tusu,
+      hasSound: false
+    },
+    modern: {
+      label: "賀年全盒與熱茶",
+      hint: "吃糖果、以茶代酒拜年",
+      svg: SVGS.candybox,
+      hasSound: false
+    }
+  },
+  {
+    id: "taofu",
+    poem: "「總把新桃換舊符」",
+    pairTitle: "掛新桃符 ↔ 貼新揮春",
+    desc: "以前沒有紅紙，古人會在桃木板上畫上威武的<strong>門神畫像</strong>（稱為「桃符」）掛在門口保護家人。後來大家覺得木板太重，慢慢演變成我們現在貼在門上的<strong>紅色揮春</strong>，撕掉舊的、貼上新的，把好運氣請進家門！",
+    soundType: null,
+    ancient: {
+      label: "掛新桃符",
+      hint: "畫有門神像的桃木板",
+      svg: SVGS.taofu,
+      hasSound: false
+    },
+    modern: {
+      label: "貼新揮春",
+      hint: "紅紙寫上新年祝福語",
+      svg: SVGS.huichun,
+      hasSound: false
+    }
+  }
+];
+
+// Web Audio API 音效合成器 (免外部音檔，離線也能播放逼真音效)
+let audioCtx = null;
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+// 播放「爆竹噼啪聲」
+function playFirecrackerSound() {
+  const ctx = getAudioContext();
+  const count = 14;
+  for (let i = 0; i < count; i++) {
+    const startTime = ctx.currentTime + i * 0.09 + Math.random() * 0.04;
+    const duration = 0.07;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let j = 0; j < bufferSize; j++) {
+      data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.25));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1100 + Math.random() * 900;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.65, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(startTime);
+  }
+}
+
+// 播放「煙花升空＋綻放聲」
+function playFireworksSound() {
+  const ctx = getAudioContext();
+  const now = ctx.currentTime;
+
+  // 1. 咻——升空哨音
+  const osc = ctx.createOscillator();
+  const whistleGain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(420, now);
+  osc.frequency.exponentialRampToValueAtTime(1650, now + 0.55);
+  whistleGain.gain.setValueAtTime(0.01, now);
+  whistleGain.gain.linearRampToValueAtTime(0.18, now + 0.2);
+  whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+  osc.connect(whistleGain);
+  whistleGain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.6);
+
+  // 2. 砰！高空綻放低頻爆炸聲
+  const boomTime = now + 0.55;
+  const boomDur = 1.1;
+  const bufSize = ctx.sampleRate * boomDur;
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = buf;
+
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.type = "lowpass";
+  lowpass.frequency.setValueAtTime(650, boomTime);
+  lowpass.frequency.exponentialRampToValueAtTime(120, boomTime + boomDur);
+
+  const boomGain = ctx.createGain();
+  boomGain.gain.setValueAtTime(0.85, boomTime);
+  boomGain.gain.exponentialRampToValueAtTime(0.01, boomTime + boomDur);
+
+  noise.connect(lowpass);
+  lowpass.connect(boomGain);
+  boomGain.connect(ctx.destination);
+  noise.start(boomTime);
+}
+
+// 播放答對提示音
+function playSuccessChime() {
+  const ctx = getAudioContext();
+  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+  notes.forEach((freq, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    const t = ctx.currentTime + idx * 0.08;
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.36);
+  });
+}
+
+// 播放答錯提示音
+function playErrorBuzz() {
+  const ctx = getAudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(180, ctx.currentTime);
+  osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
+  gain.gain.setValueAtTime(0.2, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.3);
+}
+
+// 遊戲狀態
+let selectedAncient = null;
+let selectedModern = null;
+let matchedIds = new Set();
+let currentModalSound = null;
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function initGame() {
+  selectedAncient = null;
+  selectedModern = null;
+  matchedIds.clear();
+  document.getElementById("victoryBanner").classList.remove("active");
+  updateProgress();
+
+  const ancientOrder = shuffle(PAIRS_DATA);
+  const modernOrder = shuffle(PAIRS_DATA);
+
+  const ancientList = document.getElementById("ancientList");
+  const modernList = document.getElementById("modernList");
+  ancientList.innerHTML = "";
+  modernList.innerHTML = "";
+
+  ancientOrder.forEach(item => {
+    const card = createCardElement(item.id, "ancient", item.ancient);
+    ancientList.appendChild(card);
+  });
+
+  modernOrder.forEach(item => {
+    const card = createCardElement(item.id, "modern", item.modern);
+    modernList.appendChild(card);
+  });
+}
+
+function createCardElement(pairId, side, info) {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.dataset.id = pairId;
+  div.dataset.side = side;
+
+  div.innerHTML = `
+    <div class="card-img">${info.svg}</div>
+    <div class="card-info">
+      <div class="card-label">${info.label}</div>
+      <div class="card-hint">${info.hint}</div>
+      ${info.hasSound ? `<div class="sound-badge">${info.soundLabel}</div>` : ""}
+    </div>
+  `;
+
+  div.addEventListener("click", () => handleCardClick(div, pairId, side));
+  return div;
+}
+
+function handleCardClick(cardEl, pairId, side) {
+  // 若點擊爆竹或煙花，無論是否已配對都可播放音效讓學生聆聽
+  if (pairId === "firecracker") {
+    if (side === "ancient") {
+      playFirecrackerSound();
+    } else {
+      playFireworksSound();
+    }
+  }
+
+  if (matchedIds.has(pairId)) return;
+
+  if (side === "ancient") {
+    if (selectedAncient) selectedAncient.classList.remove("selected");
+    if (selectedAncient === cardEl) {
+      selectedAncient = null;
+      return;
+    }
+    selectedAncient = cardEl;
+    cardEl.classList.add("selected");
+  } else {
+    if (selectedModern) selectedModern.classList.remove("selected");
+    if (selectedModern === cardEl) {
+      selectedModern = null;
+      return;
+    }
+    selectedModern = cardEl;
+    cardEl.classList.add("selected");
+  }
+
+  if (selectedAncient && selectedModern) {
+    checkMatch();
+  }
+}
+
+function checkMatch() {
+  const aId = selectedAncient.dataset.id;
+  const mId = selectedModern.dataset.id;
+
+  if (aId === mId) {
+    // 配對成功
+    matchedIds.add(aId);
+    selectedAncient.classList.remove("selected");
+    selectedModern.classList.remove("selected");
+    selectedAncient.classList.add("matched");
+    selectedModern.classList.add("matched");
+
+    selectedAncient = null;
+    selectedModern = null;
+    updateProgress();
+
+    setTimeout(() => {
+      playSuccessChime();
+      showExplanationModal(aId);
+    }, 350);
+  } else {
+    // 配對錯誤
+    playErrorBuzz();
+    const cardA = selectedAncient;
+    const cardM = selectedModern;
+    cardA.classList.add("shake");
+    cardM.classList.add("shake");
+    selectedAncient = null;
+    selectedModern = null;
+
+    setTimeout(() => {
+      cardA.classList.remove("shake", "selected");
+      cardM.classList.remove("shake", "selected");
+    }, 500);
+  }
+}
+
+function showExplanationModal(pairId) {
+  const data = PAIRS_DATA.find(p => p.id === pairId);
+  if (!data) return;
+
+  document.getElementById("modalPairTitle").textContent = data.pairTitle;
+  document.getElementById("modalPoem").textContent = data.poem;
+  document.getElementById("modalDesc").innerHTML = data.desc;
+
+  const soundBtn = document.getElementById("modalSoundBtn");
+  if (data.soundType === "firecracker") {
+    soundBtn.style.display = "inline-block";
+    soundBtn.onclick = () => {
+      playFirecrackerSound();
+      setTimeout(playFireworksSound, 1350);
+    };
+  } else {
+    soundBtn.style.display = "none";
+  }
+
+  document.getElementById("infoModal").classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("infoModal").classList.remove("active");
+  if (matchedIds.size === PAIRS_DATA.length) {
+    document.getElementById("victoryBanner").classList.add("active");
+  }
+}
+
+function updateProgress() {
+  document.getElementById("progressText").textContent = `配對進度：${matchedIds.size} / ${PAIRS_DATA.length} 組`;
+}
+
+// 啟動遊戲
+initGame();
+</script>
+</body>
+</html>
